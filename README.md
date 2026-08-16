@@ -9,15 +9,6 @@ A multi-agent AI travel planner built with **LangGraph**, featuring persistent l
 
 ---
 
-The system is modeled as a `StateGraph` in LangGraph, where each agent is a node that reads and updates a shared `TravelState`:
-
-
-```
-
-Conversation and state are checkpointed to PostgreSQL via `PostgresSaver`, so every user (`thread_id`) has persistent, resumable travel-planning history across sessions.
-
----
-
 ## 🚀 Features
 
 - **Multi-agent orchestration** with LangGraph — each agent has a single, focused responsibility
@@ -30,10 +21,6 @@ Conversation and state are checkpointed to PostgreSQL via `PostgresSaver`, so ev
   - Quick-fill destination prompts
   - Auto-saved and downloadable Markdown travel plans
   - Custom dark-themed dashboard styling
-
----
-
-> **Note:** `flight_tool.py` and `tavily_tool.py` are imported from a `tools/` package (`from tools.flight_tool import search_flights`) — make sure they live in a `tools/` directory alongside an `__init__.py`.
 
 ---
 
@@ -124,8 +111,4 @@ The system will stream live updates as each agent runs, then produce:
 - [ ] Deploy Streamlit app (e.g. Streamlit Community Cloud / Docker)
 - [ ] Add automated tests for each agent node
 
----
 
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
