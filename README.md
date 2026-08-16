@@ -13,23 +13,7 @@ A multi-agent AI travel planner built with **LangGraph**, featuring persistent l
 
 The system is modeled as a `StateGraph` in LangGraph, where each agent is a node that reads and updates a shared `TravelState`:
 
-```
-START
-  │
-  ▼
-① Flight Agent      → fetches live flight data (AviationStack)
-  │
-  ▼
-② Hotel Agent        → searches hotel recommendations (Tavily)
-  │
-  ▼
-③ Itinerary Agent     → drafts a day-by-day itinerary (Groq LLM)
-  │
-  ▼
-④ Final Agent          → compiles the final travel response (Groq LLM)
-  │
-  ▼
- END
+
 ```
 
 Conversation and state are checkpointed to PostgreSQL via `PostgresSaver`, so every user (`thread_id`) has persistent, resumable travel-planning history across sessions.
@@ -50,19 +34,6 @@ Conversation and state are checkpointed to PostgreSQL via `PostgresSaver`, so ev
   - Custom dark-themed dashboard styling
 
 ---
-
-## 🗂️ Project Structure
-
-```
-.
-├── main.py                # LangGraph graph definition, agents, and CLI entry point
-├── frontend.py             # Streamlit UI for the travel planner
-├── tools/
-│   ├── flight_tool.py      # AviationStack flight search integration
-│   └── tavily_tool.py      # Tavily web search integration (hotels/destinations)
-├── requirements.txt
-└── .env                    # API keys & database URL (not committed)
-```
 
 > **Note:** `flight_tool.py` and `tavily_tool.py` are imported from a `tools/` package (`from tools.flight_tool import search_flights`) — make sure they live in a `tools/` directory alongside an `__init__.py`.
 
