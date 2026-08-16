@@ -9,8 +9,6 @@ A multi-agent AI travel planner built with **LangGraph**, featuring persistent l
 
 ---
 
-## 🧠 How It Works
-
 The system is modeled as a `StateGraph` in LangGraph, where each agent is a node that reads and updates a shared `TravelState`:
 
 
